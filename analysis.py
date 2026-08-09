@@ -1,5 +1,6 @@
 ##      IMPORTING LIBRARIES
 
+import matplotlib.pyplot as plt
 import pandas as pd
 import numpy as np
 
@@ -88,6 +89,47 @@ ss["Order Date"] = pd.to_datetime(ss["Order Date"])
 ss["Month"]=ss["Order Date"].dt.to_period("M")
 print(ss.groupby("Month")["Sales"].sum())
 
+#       VISUALIZATION
+category_sales = ss.groupby("Category")["Sales"].sum()
+plt.pie(category_sales.values,labels=category_sales.index,autopct="%1.1f%%",colors=["lightblue","lightgreen","lightcoral"])
+plt.title("Sales by Category")
+plt.show()
+
+category_profit = ss.groupby("Category")["Profit"].sum()
+plt.bar(category_profit.index,category_profit.values,color=["red","blue","orange"],width=0.5)
+plt.xlabel("Category")
+plt.ylabel("Profit")
+plt.title("Profit by category")
+plt.tight_layout()
+plt.show()
+
+top_products = ss.groupby("Product Name")["Sales"].sum().sort_values(ascending=False).head(10)
+plt.figure(figsize=(12, 7))
+plt.barh(top_products.index,top_products.values,color="green",height=0.5)
+plt.xlabel("Sales")
+plt.ylabel("Product Name")
+plt.title("Sales by Top 10 Products")
+plt.subplots_adjust(left=0.5)
+plt.show()
+
+plt.figure(figsize=(10, 6))
+
+plt.scatter(
+    ss["Discount"],
+    ss["Profit"],
+    color="purple",
+    alpha=0.5
+)
+
+plt.axhline(0, color="red", linestyle="--")
+
+plt.xlabel("Discount")
+plt.ylabel("Profit")
+plt.title("Discount vs Profit")
+
+plt.show()
+
 #       CLEANED DATA
 
 ss.to_csv("data/cleaned_superstoredata.csv",index=False)
+
