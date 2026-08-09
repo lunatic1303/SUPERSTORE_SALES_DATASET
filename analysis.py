@@ -90,6 +90,7 @@ ss["Month"]=ss["Order Date"].dt.to_period("M")
 print(ss.groupby("Month")["Sales"].sum())
 
 #       VISUALIZATION
+"""
 category_sales = ss.groupby("Category")["Sales"].sum()
 plt.pie(category_sales.values,labels=category_sales.index,autopct="%1.1f%%",colors=["lightblue","lightgreen","lightcoral"])
 plt.title("Sales by Category")
@@ -110,25 +111,73 @@ plt.xlabel("Sales")
 plt.ylabel("Product Name")
 plt.title("Sales by Top 10 Products")
 plt.subplots_adjust(left=0.5)
-plt.show()
+plt.show() """
 
-plt.figure(figsize=(10, 6))
+import matplotlib.pyplot as plt
 
-plt.scatter(
-    ss["Discount"],
-    ss["Profit"],
-    color="purple",
-    alpha=0.5
+fig, ax = plt.subplots(2, 2, figsize=(14, 9))
+
+# 1. Sales by Category
+category_sales = ss.groupby("Category")["Sales"].sum()
+
+ax[0, 0].bar(
+    category_sales.index,
+    category_sales.values,
+    color="skyblue"
 )
 
-plt.axhline(0, color="red", linestyle="--")
+ax[0, 0].set_title("Sales by Category")
+ax[0, 0].set_xlabel("Category")
+ax[0, 0].set_ylabel("Sales")
 
-plt.xlabel("Discount")
-plt.ylabel("Profit")
-plt.title("Discount vs Profit")
 
+# 2. Profit by Category
+category_profit = ss.groupby("Category")["Profit"].sum()
+
+ax[0, 1].bar(
+    category_profit.index,
+    category_profit.values,
+    color="orange"
+)
+
+ax[0, 1].set_title("Profit by Category")
+ax[0, 1].set_xlabel("Category")
+ax[0, 1].set_ylabel("Profit")
+
+
+# 3. Top 5 Products
+top_products = (
+    ss.groupby("Product Name")["Sales"]
+    .sum()
+    .sort_values(ascending=False)
+    .head(5)
+)
+
+ax[1, 0].barh(
+    top_products.index,
+    top_products.values,
+    color="green"
+)
+
+ax[1, 0].set_title("Top 5 Products by Sales")
+ax[1, 0].set_xlabel("Sales")
+
+
+# 4. Sales vs Profit
+ax[1, 1].scatter(
+    ss["Sales"],
+    ss["Profit"],
+    color="purple",
+    alpha=0.3
+)
+
+ax[1, 1].set_title("Sales vs Profit")
+ax[1, 1].set_xlabel("Sales")
+ax[1, 1].set_ylabel("Profit")
+
+
+plt.tight_layout()
 plt.show()
-
 #       CLEANED DATA
 
 ss.to_csv("data/cleaned_superstoredata.csv",index=False)
