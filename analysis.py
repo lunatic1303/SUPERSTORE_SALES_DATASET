@@ -162,6 +162,7 @@ ax[1, 0].barh(
 ax[1, 0].set_title("Top 5 Products by Sales")
 ax[1, 0].set_xlabel("Sales")
 
+<<<<<<< HEAD
 
 # 4. Sales vs Profit
 ax[1, 1].scatter(
@@ -178,6 +179,8 @@ ax[1, 1].set_ylabel("Profit")
 
 plt.tight_layout()
 plt.show()
+=======
+>>>>>>> 9f607e096ffaffcbe4c0f3862a3eee9561393857
 #       CLEANED DATA
 
 ss.to_csv("data/cleaned_superstoredata.csv",index=False)
